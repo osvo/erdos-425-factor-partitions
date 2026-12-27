@@ -1,0 +1,87 @@
+\section{The question and the estimates}
+
+Write $[n]=\{1,\ldots,n\}$. Say $A\subseteq[n]$ has $\R_r$ if
+the products of all $r$-element subsets of $A$ are distinct.
+The subsets being compared can overlap. When $|A|\ge 2r$,
+$\R_r$ implies $\R_j$ for $1\le j\le r$ by adjoining the same
+$r-j$ unused elements to both subsets. We will use this consequence
+also on small subfamilies of $A$.
+
+Part (ii) of Erd\H os problem 425 asks whether for every fixed $r$
+\begin{equation}\label{eq:goal}
+ |A|\le\pi(n)+O_r(n^\alpha),\qquad
+ \alpha=\frac12+\frac1{2r}.
+\end{equation}
+Here $\pi(n)$ counts primes at most $n$. Part (i), about a leading
+constant for pair products, is a separate question \cite{Problem,Lean}.
+The reductions below are for part (ii). We use the subset condition
+essentially. Pach's disjoint convention \cite{Pach,Pach3} gives a
+different extremal problem.
+
+For context, there is a public Lean proof for the order-three branch
+of a reduction of the subset question \cite{Rfour,Hone}. For even
+$r\ge4$ Davis and Codex \cite{Davis} give, under the disjoint convention,
+the unconditional upper bound
+\[
+ \pi(n)+O_r\left(
+ \frac{n^{1/2+2/(3r)}}{(\log n)^{3/2+2/r}}\right).
+\]
+We use their reduction to linear triples and their crossed graph.
+We add restrictions on which ordered pairs of triples to count and
+how their endpoints can be grouped. The condition on overlapping
+subsets permits a direct asymmetric walk count.
+
+\qhead{Setup}
+A linear triple system $H\subseteq\X\times\Y\times\Z$ has at most
+one triple containing any prescribed pair of coordinates. Its three
+parts are separate, even if their names or numerical weights coincide.
+Write $X,Y,Z\ge1$ for upper bounds on the three sizes. Its vertices
+have positive weights $u_x,v_y,w_z$. Assume that
+\[
+                   a(x,y,z)=u_x v_y w_z
+\]
+are distinct integer labels satisfying $\R_j$ for $1\le j\le r$.
+In \cref{sec:integers} the weights are just the factors.
+Let $r\ge4$, $k=\lfloor r/2\rfloor$ and $L,M\ge1$. Real upper
+bounds for all counts are understood in the ordinary sense.
+
+\begin{theorem}[Lists of classes]\label{thm:lists}
+Partition $\X$ into at most $CM$ classes of size at most $CX/M$
+and $\Z$ into classes of size at most $CZ/M$, where $C\ge1$.
+For each $y$ and each class of $\X$, specify at most $L$ classes of
+$\Z$. The number $m$ of triples whose $z$ lies in the specified
+list satisfies
+\begin{equation}\label{eq:list}
+ m\ll_{r,C} YML+\sqrt{YL}(X+Z)
+       +\sqrt{XYZL}\left(\frac{XZ}{M}\right)^{1/(2k)}.
+\end{equation}
+For even $k$ one may replace $XZ$ in the parentheses by
+$\min(X,Z)^2$.
+\end{theorem}
+
+The partitions and lists may be chosen after seeing all the triples.
+For $X=Y=Z=N$, $L=1$ and $M=N^{(k+2)/(2k+1)}$, the bound is
+$O_{r,C}(N^{3(k+1)/(2k+1)})$. In particular, $k=2$ gives $N^{9/5}$
+at $M=N^{4/5}$. A rule computing an output prefix from an input
+prefix and the entire second coordinate gives such a prediction
+whenever the prefix partitions meet the size bounds. A rule may
+depend on all earlier digits.
+
+\begin{theorem}[Lists of differences]\label{thm:diff}
+Let $G$ be a finite abelian group and $f:\X\to G$, $g:\Z\to G$
+have fibers of sizes at most $CX/M,CZ/M$, respectively, with
+$M\le\min(X,Z)$. For each $y$ specify at most $L$ elements of $G$.
+The number $m$ of triples for which $g(z)-f(x)$ is on that list
+satisfies
+\begin{equation}\label{eq:diff}
+             m\ll_{r,C} YL+
+                  \sqrt{XYZL}\left(\frac{XZ}{M}\right)^{1/(2k)}.
+\end{equation}
+\end{theorem}
+
+The order of $G$ is unrestricted. For instance $z=x+y$ in a finite
+abelian group of order $N$ gives $m\ll_r N^{3/2+1/(2k)}$. A different
+argument in \cref{prop:groups} gives the same estimate for arbitrary
+finite groups. The integer consequences and the exact extra hypotheses
+needed there are in \cref{thm:integer}. Neither theorem asserts that
+any appreciable fraction of a general system obeys a short list.

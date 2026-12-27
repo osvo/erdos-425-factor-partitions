@@ -1,0 +1,123 @@
+\section{One digit of dependence across the cut}\label{sec:digits}
+
+Let $\Omega$ have size $p\ge2$ and let $x,y,z\in\Omega^d$, $d\ge2$.
+The initial state $b_0$ is fixed. For $1\le i\le d$ use rules
+\[
+ z_i=F_i(x_i,y_i,b_{i-1}),\qquad b_i=G_i(x_i,y_i,b_{i-1}),
+\]
+with at most $p$ possible states at each step. For each incoming
+state, either of $x_i,y_i$ is determined by the other and $z_i$.
+At each of the first $d-1$ positions let the allowed input pairs
+form a relation of maximum degree at most $s$ on either side,
+where $1\le s\le p$. At the last position require $x_d=y_d$.
+Restrictions on pairs may be chosen separately at each position
+and are independent of the state. Any further thinning is allowed.
+
+\begin{theorem}\label{thm:digits}
+Let $N=p^d$. For distinct integer labels factoring as
+$u_xv_yw_z$, every selected subfamily without equal products of
+two disjoint four-element subsets has size
+\[
+       O\big(N^{5/4}p^{1/4}s^{(d-1)/2}\big)
+              \ \ll\ N^{7/4}p^{-1/4}
+\]
+with absolute constants.
+\end{theorem}
+
+\begin{proof}
+Cut after $j=\lceil d/2\rceil$. Use the prefix and suffix of
+$z$ as the row and column, and use the layer
+\[
+             c=(x_1,\ldots,x_j,\ y_{j+1},\ldots,y_d,\ b_j).
+\]
+The row and layer determine the prefix of $y$ recursively. The
+column and layer determine the suffix of $x$ in the same way,
+starting in state $b_j$. Thus each cell gives at most one triple
+and \eqref{eq:split} holds. The row and column sets have sizes at
+most $p^j$ and $p^{d-j}$, so $W\le N^2/4$.
+
+There are at most $Np$ layers. For a fixed prefix of $x$ and
+suffix of $y$, there are at most $s^j$ choices of the prefix
+of $y$. Each supplies just one row and one boundary state, whence
+$\sum_c s_c\le Ns^j$. Each layer has $t_c\le s^{d-j-1}$ since
+the last $x$-digit is forced. In the notation of \cref{thm:box},
+\begin{align*}
+ D_0
+ &\le Ns^j s^{(d-j-1)/2}+s^{d-j-1}\sqrt{Np\cdot Ns^j}\\
+ &=Ns^{(d-1)/2}\left(s^{j/2}+\sqrt p\,s^{(d-j-1)/2}\right)
+ \le 2N^{5/4}p^{1/4}s^{(d-1)/2},\\
+ T&\le(Np)^{1/3}\left(\sum_c s_ct_c\right)^{2/3}
+ \le (Np)^{1/3}(Ns^{d-1})^{2/3}.
+\end{align*}
+For the last inequality on $D_0$ use $2j\le d+1$ and
+$2(d-j)\le d+1$. Substitution into \eqref{eq:box} and then
+$s\le p$ gives both assertions.
+\end{proof}
+
+Kong, Shangguan and Wang \cite{KSW} use $\Omega=\F_p$,
+$b_0=0$, $z_i=x_i+y_i+b_{i-1}$ and $b_i=x_i y_i^2$.
+Their input restriction before the final digit is $y_i-x_i\in S$
+for a progression-free set $S$, giving $s=|S|$. The theorem
+applies without the progression condition. Their forbidden
+configurations differ from the equal-product obstruction here.
+
+To see the relevance of the exponent, assign distinct primes to
+the $3N$ vertices in a linear system and multiply the three primes
+of each edge. Choosing the first $3N$ primes gives a common ceiling
+$n\asymp(N\log N)^3$. One can also include every unused prime
+up to $n$. In any collision, the unused primes cancel separately.
+Thus in order four the desired excess would have to beat a scale
+$n^{5/8}\asymp (N\log N)^{15/8}$. Even completely arbitrary
+deletions from the digit construction cannot achieve that.
+This argument concerns only the indicated way of forming integers.
+
+
+\begin{proposition}[Two slopes suffice]\label[proposition]{prop:two}
+In the construction of \cite{KSW}, let $p>3$ be prime, $d\ge4$,
+and let $s,t$ be two different elements of $S$. There are two
+disjoint families of four triples using just these two slopes
+before the last digit and having equal vertex counts in all parts.
+\end{proposition}
+
+\begin{proof}
+Write $F(u,v)=uv^2$, $\Delta=t-s$, $A=-s-\Delta/4$,
+$B=A-\Delta/2$. Put
+\[
+  g=\big(F(B,B+t)-F(A,A+s)\big)/2,\qquad
+  a=-t+g/2,\qquad b=-t-g/2.
+\]
+Define four words $X_i$ and four words $Y_i$ by giving the rows
+of their digit arrays, with columns indexed by $i=1,2,3,4$.
+The first three rows are
+\[
+\begin{array}{c|c|c}
+ & X & Y\\ \hline
+ 1&(0,0,0,0)&(s,t,t,s)\\
+ 2&(A,A,B,B)&(A+s,A+s,B+t,B+t)\\
+ 3&(a,a+\Delta,b,b+\Delta)&(a+t,a+t,b+t,b+t).
+\end{array}
+\]
+At every later row, denote the previous entries by $u_i,v_i$.
+Put $c=(F(u_1,v_1)-F(u_3,v_3))/2$. Use
+$(0,0,c,c)$ and $(h,h,c+h,c+h)$, where $h=s$ except in the
+last row, where $h=0$.
+
+Take $\sigma=(12)(34)$, $\tau=(13)(24)$ and the triples on
+$(X_i,Y_i)$ and $(X_i,Y_{\sigma(i)})$, respectively. All stated
+differences are allowed. The $X_i$ are distinct by rows two and
+three, and $Y_i\ne Y_{\sigma(i)}$ by row one, so all eight triples
+are distinct. The first two vertex counts agree by construction.
+
+For the last counts compare the output on $(X_i,Y_i)$ with that
+on $(X_{\tau(i)},Y_{\sigma(\tau(i))})$. Row one agrees directly
+and row two uses $2A+s=2B+t$. In row three we use $2(a-b)=2g$.
+In row four the definition of $c$ works for both comparisons since
+\[
+ F(a+\Delta,a+t)-F(a,a+t)
+   =\Delta(a+t)^2=\Delta(b+t)^2
+   =F(b+\Delta,b+t)-F(b,b+t).
+\]
+Thereafter the previous row is constant on each of the pairs
+$\{1,2\}$ and $\{3,4\}$, so $2c$ exactly offsets the difference
+of the previous terms. This proves the required matching.
+\end{proof}

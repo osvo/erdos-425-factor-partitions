@@ -1,0 +1,86 @@
+\section{A walk count with labels in fixed positions}\label{sec:walks}
+
+For positive $s,t$ put
+\[
+ B_j(s,t)=
+ \begin{cases}
+  (st)^{1/2}\min(s,t)^{1/j} & j\text{ even},\\
+  (st)^{1/2+1/(2j)} & j\text{ odd}.
+ \end{cases}
+\]
+Both expressions are at most $(st)^{1/2+1/(2j)}$.
+
+\begin{lemma}\label[lemma]{lem:walks}
+Consider a simple bipartite graph with side sizes at most $s,t$.
+Every edge is directed from the first side to the second and
+carries two different positive integers $(a,b)$ from a set having
+$\R_{2j}$. Suppose that
+\begin{enumerate}[label=(\roman*)]
+\item an ordered label pair determines its edge,
+\item at each vertex any one integer occurs on at most one incident
+edge, in either position,
+\item there are positive vertex weights $W$ such that for an edge
+$u\to v$ we have $a/b=W(u)/W(v)$.
+\end{enumerate}
+For every fixed $j\ge2$, the graph has $O_j(s+t+B_j(s,t))$ edges.
+The same bound holds without labels or weights for a simple bipartite
+graph with no cycle of length at most $2j$.
+\end{lemma}
+
+\begin{proof}
+Empty sides are immediate. We can assume $s\le t$, reversing the
+edges and swapping labels if needed. Write $e$ for the number of
+edges. If $e\le32jt$ we are done. Repeatedly delete vertices of
+current degree less than $e/(4s)$ on the first side or $e/(4t)$
+on the second. Fewer than $e/2$ edges are lost if any vertex is
+removed.
+
+Count walks of length $j$ from the first side in the remaining
+graph, requiring all $2j$ integer labels on a walk to be distinct.
+After the first edge, fewer than $2j$ choices at each step are
+forbidden by~(ii). At least half the degree lower bound remains.
+Thus, for $j=2h$ or $2h+1$, respectively, the number of walks is at least
+\begin{equation}\label{eq:lowerwalk}
+ c_j\frac{e^{2h}}{s^{h-1}t^h}
+ \quad\text{or}\quad
+ c_j\frac{e^{2h+1}}{(st)^h},
+\end{equation}
+for a positive constant $c_j$. No restriction on vertex repetitions
+is needed here.
+
+Assign every integer label an independent uniform color from the
+$2j$ pairs $(i,+),(i,-)$ for $1\le i\le j$. Keep a walk if at
+step $i$ its labels $(a_i,b_i)$ in the fixed graph orientation
+have colors $(i,+),(i,-)$, respectively. Some coloring keeps at
+least $(2j)^{-2j}$ of the walks. For such a walk $P$ write
+\[
+ N(P)=\prod_{i\ {\rm odd}}a_i\prod_{i\ {\rm even}}b_i,\qquad
+ D(P)=\prod_{i\ {\rm odd}}b_i\prod_{i\ {\rm even}}a_i.
+\]
+By~(iii) the quotient $N(P)/D(P)$ is the weight ratio of its endpoints.
+For two retained walks $P,P'$ with the same ordered endpoints we get
+\[
+                    N(P)D(P')=D(P)N(P').
+\]
+Each side has exactly one factor of every color. Consequently the
+$2j$ factors on each side are distinct, although the sides may
+overlap. By $\R_{2j}$ they give the same subset. Comparing colors
+recovers both labels at each step. By~(i) the walks coincide.
+
+There are at most $s^2$ possible ordered endpoint pairs for $j$
+even, and $st$ for $j$ odd. Substitution in \eqref{eq:lowerwalk}
+proves the first conclusion. For the second, count simple paths
+instead, avoiding the fewer than $j+1$ vertices already visited
+at each extension. The same lower bounds apply. Two different
+simple paths of length $j$ with the same endpoints would give a
+cycle of length at most $2j$ in their union.
+\end{proof}
+
+For ordinary graphs without required labels, the uncolored
+path argument also gives $O_j(s^{1+1/j}+s)$ edges in a simple
+graph on $s$ vertices with no cycle of length at most $2j$.
+Indeed one can retain at least half the edges across a cut by
+a random bipartition and apply the last conclusion of \cref{lem:walks}.
+The ordinary extremal cycle bounds have a much broader history,
+including \cite{NV}. The label assumptions in the first conclusion
+are stronger than proper edge coloring alone.

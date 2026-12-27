@@ -1,0 +1,70 @@
+\section{Finite checks}
+
+The scripts use only the Python standard library. The computations
+below test the interpretation of the hypotheses and the equalities.
+All asymptotic arguments above are independent of these tests.
+
+\qhead{Walks}
+For a Latin table of order $q$, assign the first $3q$ primes to the
+three disjoint vertex sets. The program \texttt{paths.py} first forms
+all disjoint product collisions of orders up to $2k$, then marks their
+supports and all supersets. On each unmarked subset it builds the
+two unrestricted pair graphs and enumerates walks from the left whose
+$2k$ labels are distinct. Every pair of different walks with the same
+ordered endpoints is checked for equality of ratios and for a shared
+label used in different slots. Such a pair cannot survive one coloring.
+For $k=2$ the results for the first graph are as follows.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Table & Subsets tested & Passing & Walks & Pairs of rivals\\
+\midrule
+Addition modulo 3 & 512 & 490 & 864 & 0\\
+Addition modulo 4 & 65,536 & 51,701 & 269,424 & 15,800\\
+Addition on $\F_2^2$ & 65,536 & 51,701 & 268,272 & 47,400\\
+\bottomrule
+\end{tabular}
+\end{center}
+Counts of walks and rivals are summed over the passing subsets.
+The file \texttt{paths.csv} also records $k=3,4$. Some of the
+higher-order tests have no eligible walks.
+
+\qhead{Pair products and boxes}
+The program \texttt{boxes.py} assigns a distinct prime to each
+pair, and groups actual integer products of subsets of sizes one
+through four. The collision supports are compared with an independent
+enumeration of boxes. For example in the full $4\times4\times4$
+array there are 216 equalities up to swapping sides, exactly one
+for each of the $6^3$ boxes.
+
+\qhead{The delayed digit example}
+The program \texttt{digits.py} builds the layers of \cref{thm:digits}
+and checks both reconstruction properties. It groups rectangles by
+signature, counts boxes, and checks the three multisets of vertices
+in a sample box. For $S=\{0,1\}$ the results include
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$p$ & $d$ & Edges & Rectangles & Signatures & Boxes\\
+\midrule
+5 & 3 & 500 & 0 & 0 & 0\\
+5 & 4 & 5,000 & 2,250 & 1,975 & 275\\
+5 & 5 & 50,000 & 57,500 & 42,390 & 18,030\\
+7 & 4 & 19,208 & 7,546 & 7,175 & 371\\
+\bottomrule
+\end{tabular}
+\end{center}
+Absence of a box in a particular indexing does not certify absence
+of other product collisions. The machine-readable witness
+\texttt{example.json} gives all eight triples for one box with $p=5$
+and $d=4$. The separate program \texttt{slopes.py} tests
+\cref{prop:two} for all unordered slope pairs in the nine prime
+fields of orders 5 through 31 at dimensions 4, 5 and 6. All
+4,785 instances passed, including the prescribed pairing of outputs.
+See \texttt{run.py} for the full comparison procedure.
+
+\qhead{Provenance}
+OpenAI Codex developed the arguments, manuscript and programs.
+The accompanying research record describes the AI reviews and the
+remaining mathematical gaps. No human peer review or formal
+verification of these new arguments is claimed.

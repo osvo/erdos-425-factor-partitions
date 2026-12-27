@@ -1,0 +1,68 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=27mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{sourcesanspro}
+\usepackage{microtype,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{09645D}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={Partitions of factor classes and distinct products},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Partitions of factor classes and distinct products}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathcal R}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\qhead}[1]{\par\smallskip\noindent\textbf{#1.}\ }
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\bfseries\color{sea}\small ERD\H OS PROBLEM 425(ii)\quad / \quad PARTIAL RESULT}\\[10pt]
+{\LARGE\bfseries\color{ink}Partitions of factor classes and distinct products}\\[10pt]
+{\large Juan Camilo Osorio Oviedo}\\[4pt]
+{\small 27 December 2026\quad$\cdot$\quad Research note for review}
+\end{center}
+\begin{abstract}
+We bound the part of a multiplicative Sidon problem that can be
+described by lists on partitions of three factor classes. For four
+factors, after the usual reduction to triples, the requested estimate
+$\pi(n)+O(n^{5/8})$ holds if a class of the first coordinate and the
+second coordinate specify a short list of classes for the third at
+one prescribed scale. We give a quantitative bound on the number
+of correct predictions even when the rule fails elsewhere. A second
+criterion uses additive relations in finite abelian groups and allows
+all even orders. The proofs use walks with distinct labels at prescribed
+positions. A separate rectangle count bounds every admissible subfamily
+of a delayed digit construction by $O(N^{7/4}p^{-1/4})$ for $N=p^d$.
+The unrestricted problem remains open.
+\end{abstract}
+\input{setting}
+\input{walks}
+\input{partitions}
+\input{integers}
+\input{arrays}
+\input{digits}
+\input{checks}
+\input{references}
+\end{document}

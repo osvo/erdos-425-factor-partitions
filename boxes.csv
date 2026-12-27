@@ -1,0 +1,6 @@
+shape,entries,product_equalities,boxes
+2x2x3,12,3,3
+2x3x3,18,9,9
+3x3x3,27,27,27
+3x3x5,45,90,90
+4x4x4,64,216,216

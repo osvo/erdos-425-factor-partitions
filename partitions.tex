@@ -1,0 +1,101 @@
+\section{Two graphs on ordered pairs}
+
+\begin{proof}[Proof of \cref{thm:lists}]
+Keep only successful triples. Put two triples in the same cell when
+they agree on $y$, the class of $x$ and the class of $z$. There
+are at most $CYML$ cells. By Cauchy--Schwarz the number $e$ of
+ordered pairs of distinct triples in a common cell satisfies
+\begin{equation}\label{eq:cells}
+               e\ge m^2/(CYML)-m.
+\end{equation}
+For each such pair $(x,y,z),(x',y,z')$ put an edge
+\[
+             (x,x')\longrightarrow (z,z')
+\]
+with labels $(a(x,y,z),a(x',y,z'))$. Linearity gives $x\ne x'$ and
+$z\ne z'$. The two endpoints recover both triples, as $x,z$
+determine $y$. Thus the graph is simple. An ordered pair of integer
+labels determines its edge. At either endpoint a single integer label
+determines $y$, and $y$ with that endpoint recovers both triples.
+The weights $u_x/u_{x'}$ on the left and $w_{z'}/w_z$ on the right
+give exactly the required ratio.
+
+The two sides have at most $CX^2/M$ and $CZ^2/M$ vertices, by
+summing the squares of the class sizes. Apply \cref{lem:walks} with
+$j=k$. The nonlinear contribution to $e$ is at most
+\[
+       O_{r,C}\left(\frac{XZ}{M}
+                         \left(\frac{XZ}{M}\right)^{1/k}\right).
+\]
+For $k$ even the inner $XZ$ can be replaced by $\min(X,Z)^2$.
+If $m\le2CYML$ the result is immediate. Otherwise \eqref{eq:cells}
+gives $e\ge m^2/(2CYML)$. Taking square roots gives \eqref{eq:list}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:diff}]
+This time group the successful triples by $y$ and $g(z)-f(x)$.
+There are at most $YL$ cells. Use the crossed graph of \cite{Davis}
+on each ordered pair of distinct triples in a cell, with edge
+\[
+          (x,z')\longrightarrow (x',z).
+\]
+The endpoints give $(x,z)$ and $(x',z')$, and the weights are
+$u_x/w_{z'}$ and $u_{x'}/w_z$. As before, an endpoint and $y$
+recover both triples. All requirements of \cref{lem:walks} hold.
+
+The restriction on the difference puts both ends in the same block,
+since $f(x)+g(z')=f(x')+g(z)$. A block of sum $b\in G$ has on
+each side
+\[
+ t_b=\#\{(x,z)\in\X\times\Z:f(x)+g(z)=b\}\le CXZ/M
+\]
+vertices, and $\sum_b t_b\le XZ$. The number of edges is at most
+\[
+ O_k\left(\sum_{t_b>0} t_b^{1+1/k}\right)
+       \ll_{r,C} XZ (XZ/M)^{1/k}.
+\]
+Combining this with $e\ge m^2/(YL)-m$ proves \eqref{eq:diff}.
+\end{proof}
+
+
+\begin{proposition}[Group tables]\label[proposition]{prop:groups}
+For any group of order $N$, consider the triples $(x,y,xy)$ with
+the vertex weights and product assumptions of Section~1 on the
+selected triples. Every such selection has size $O_r(N^{3/2+1/(2k)})$.
+\end{proposition}
+\begin{proof}
+Two distinct triples with common last entry are uniquely of the form
+$(x,y,xy)$ and $(xd,d^{-1}y,xy)$ with $d\ne1$. For fixed $d$ make
+a bipartite graph with edge $(x,y)$ for each such ordered pair.
+The two integer labels determine the edge, and each label at a
+fixed vertex occurs only once since $xd\ne x$ and $d^{-1}y\ne y$.
+The weights are $u_x/u_{xd}$ and $v_{d^{-1}y}/v_y$. Each graph has
+$O_k(N^{1+1/k})$ edges by \cref{lem:walks}. If the selection has
+size $m$, the sum of these edge counts is at least $m^2/N-m$,
+as required.
+\end{proof}
+
+
+\qhead{Reading a prefix}
+Let $N=p^d$ with $p\ge2$ an integer. Label the first and third
+parts by distinct words of length $d$ over an alphabet of size $p$,
+and suppose $Y\le N$. Assume that for any fixed $y$ the first
+$j$ letters of $x$ determine the first $j$ letters of $z$ on the
+selected triples. There is no restriction on the suffix or on
+the computation of this rule. Apply \cref{thm:lists} to the two
+prefix partitions with $M=p^j$, $L=C=1$ and $X=Y=Z=N$. This gives
+\[
+                 m\ll_r Np^j+N^{3/2}(N^2/p^j)^{1/(2k)}.
+\]
+For $r=2k$ any $j$ with
+\[
+            \frac12\le\frac jd\le\frac12+\frac{3}{4k}
+\]
+gives $m\ll_r N^{3/2+3/(2r)}$. In particular, taking the first
+half of the letters works for every even $d$. For $r=4$, taking
+$j=\lceil d/2\rceil$ works for every $d\ge2$.
+For $r=2k+1$ the same bound follows at the single ratio
+$j/d=(k+2)/(2k+1)$, when integral $j$ is available.
+With labels formed from three vertex primes and a common ceiling
+of order $(N\log N)^3$, these bounds preclude an excess larger than
+the error term in \eqref{eq:goal} by this construction.

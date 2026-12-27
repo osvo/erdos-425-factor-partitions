@@ -1,0 +1,92 @@
+\section{A rectangle bound with varying layer sizes}\label{sec:arrays}
+
+In this section the only product assumption needed is that no
+two disjoint four-element subsets have equal products. Let
+$D\subseteq\A\times\B\times\C$ be a set of cells with distinct
+positive integer labels of the form
+\begin{equation}\label{eq:split}
+             F(a,b)\,G(b,c)\,H(c,a)
+\end{equation}
+for positive functions on the indicated pairs. Write $A_0=|\A|$,
+$B_0=|\B|$. In layer $c$ let $s_c,t_c$ count the active rows
+and columns, respectively. Put
+\[
+ D_0=\sum_c(s_c\sqrt{t_c}+t_c\sqrt{s_c}),\quad
+ T=\sum_c(s_ct_c)^{2/3},\quad
+ W=\binom{A_0}2\binom{B_0}2.
+\]
+A box is a choice of two different indices in each part with all
+eight cells present. The two parity classes of a box give the same
+product since each of the three types of pairs occurs equally
+often on the two sides. This connects \eqref{eq:split} with the
+classical box problem \cite{Box,Menezes}. We need a bound with
+possibly different supports in each layer.
+
+\begin{theorem}\label{thm:box}
+If no two disjoint sets of four labels have the same product, then
+\begin{equation}\label{eq:box}
+                  |D|\le 2D_0+(32W)^{1/4}T^{3/4}.
+\end{equation}
+More generally let $R$ be the total number of rectangles in the
+layers, counted with their layer. For $W>0$ the number of boxes
+is at least $\max(0,R^2/W-R)/2$ and
+\[
+                 |D|\le2D_0+(32R)^{1/4}T^{3/4}.
+\]
+\end{theorem}
+
+\begin{proof}
+For a nonempty layer with $s$ rows, $t$ columns and $e$ entries
+assume $e>2(s\sqrt t+t\sqrt s)$. If the row sizes are $d_i$,
+the number of pairs of columns marked in the same row, counted
+with their row, is
+\[
+ P=\sum_i\binom{d_i}2\ge(e^2/s-e)/2\ge e^2/(4s)>t^2.
+\]
+In particular $t\ge2$. For each column pair let $b_j$ count its
+common rows. The rectangle count satisfies
+\[
+ R_c=\sum_j\binom{b_j}2\ge
+ \frac{P^2}{4\binom t2}\ge\frac{e^4}{32s^2t^2}.
+\]
+Thus every layer, including empty ones, contributes at most
+$2(s\sqrt t+t\sqrt s)+(32R_c)^{1/4}(st)^{1/2}$ entries.
+Sum by H\"older's inequality with exponents $4,4/3$.
+
+A rectangle has one of $W$ signatures, its two rows and two
+columns. If the signature occurs $b$ times it contributes exactly
+$\binom b2$ boxes. Cauchy--Schwarz proves the lower bound for
+boxes. When there are none, $R\le W$, including when $W=0$.
+\end{proof}
+
+For two independent linear triple systems with parts of sizes at
+most $m$, take triples in their product, so each coordinate is a
+pair. Each selected triple has an integer label that factors over
+its three coordinates, and the labels are distinct. Use row $a=z_1$,
+column $b=z_2$ and layer $c=(x_1,y_2)$. The data $(a,c)$ recover
+$y_1$ and $(b,c)$ recover $x_2$. Hence \eqref{eq:split} holds for
+the three vertex weights. There are at most $m^2$ layers and each
+has at most $m$ rows and $m$ columns. By \cref{thm:box}, any
+selection without the indicated equality has size $O(m^{7/2})$,
+or $O(N^{7/4})$ for $N=m^2$.
+
+\qhead{Sharpness for unrestricted pair functions}
+For $|\A|=|\B|=m$ and $|\C|=m^2$ the exponent $7/2$ is best
+possible for \eqref{eq:split} itself. For $m=q^2$, $q$ a prime
+power, take the same incidence graph in each layer, between
+$(u,v)\in\F_q^2$ and lines $v=iu+j$ with $(i,j)\in\F_q^2$.
+It has $q^3$ incidences and no rectangle. Assign a private prime
+to each pair in each of the three functions, with disjoint prime
+sets. By unique factorization any equality between subsets of
+size four, after cancellation, gives two disjoint families of
+$t\le4$ cells with identical pair counts.
+
+Any coordinate value used exactly once on one side would force
+its entire cell on the other, by the two pair counts involving
+that coordinate. Thus each part uses at most two values. One
+value in a part would force equality by the opposite pair counts.
+There are exactly two values in every part, so $t=4$ and the
+eight cells must form a box. This is impossible. We obtain
+$m^2q^3=m^{7/2}$ entries. This example uses private primes for
+pairs. It makes no claim of sharpness for the two-system product
+with only $N$ vertices in each part, or for integers up to $n$.

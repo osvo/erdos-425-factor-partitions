@@ -1,0 +1,147 @@
+\section{Consequences for integers}\label{sec:integers}
+
+Here $r=2k\ge4$ is even, $A\subseteq[n]$ has $\R_r$,
+$\alpha=1/2+1/(2r)$ and $\beta=1-\alpha$. We may take
+$|A|\ge2r$ since smaller sets already satisfy \eqref{eq:goal}.
+
+\begin{lemma}[Reduction to triples]\label[lemma]{lem:reduce}
+Except for at most $\pi(n)+O_r(n^\alpha)$ elements we may represent
+$A$ by a linear system of triples $a=xyz$ with
+\begin{equation}\label{eq:hardsize}
+ n^{1/r}<x,y,z<n^\beta,\qquad xy,xz,yz>n^\alpha.
+\end{equation}
+The loss in making the triple system linear is $O_r(n^{\alpha-1/r^2})$.
+\end{lemma}
+
+\begin{proof}
+We give the details of the reduction of \cite{Davis} in the subset
+setting. Represent distinct integers by edges of a simple bipartite
+graph with their values equal to the products of endpoint weights.
+There is no cycle of length at most $2r$, by multiplying alternate
+edges. For part sizes $s,t$ the edge count satisfies
+\begin{equation}\label{eq:onecoefficient}
+                  e\le t+O_r(s^{1+1/k}).
+\end{equation}
+Indeed, at every vertex of the $t$-side pair its edges arbitrarily,
+leaving at most one unused. Each pair gives an edge on the $s$-side.
+There are no loops. Parallel edges or a cycle of length $\ell\le r$
+would give an identity of two products with two or $\ell$ terms,
+respectively. Around the cycle take the first factorization edge
+of each traversed pair on one side and the second on the other.
+All original edges used are different, even if some pairing vertices
+recur. Thus \eqref{eq:onecoefficient} follows from the ordinary
+girth bound after \cref{lem:walks}.
+
+For prime factors above $n^\alpha$ take the prime and its cofactor
+as the two vertices. Use \eqref{eq:onecoefficient} with $s\le n^\beta$
+and $t\le\pi(n)$. Here $\beta(1+1/k)=\alpha-1/r^2$.
+Among the remaining integers admitting a split into two factors
+at most $n^\alpha$, fix one such split per integer. Those with
+smaller factor at most $n^\beta$ cost $O_r(n^\alpha)$ by
+\eqref{eq:onecoefficient}. Group the others by smaller factor
+in $(U/2,U]$ with $U=2^{-i}\sqrt n>n^\beta$, $i\ge0$.
+The two sizes are at most $U,2n/U$. The unlabelled bound in
+\cref{lem:walks} with $j=r$ gives
+\[
+                   O_r(U+n/U+\sqrt n\,U^{1/r})
+\]
+per interval. The three geometric sums are $O_r(n^\alpha)$.
+
+For each integer left, start with its prime factors. Merge two
+factors whenever their product is at most $n^\alpha$. Four terminal
+factors would include two disjoint pairs with product above $n^\alpha$,
+impossible since $2\alpha>1$. One or two would give a split already
+treated, using the factor $1$ if necessary. Choose one terminal
+triple for each integer. Pair products exceed $n^\alpha$, so
+each factor is below $n^\beta$ and above $n^{\alpha-\beta}$.
+
+Finally remove triples containing a repeated pair of coordinates,
+one of the three types of pairs at a time. For example, use the
+graph of $z$ against the vertices $(x,y)$ of current degree at
+least two, giving the latter weight $xy$. If this graph has $e$
+edges, \eqref{eq:onecoefficient} gives
+$e\le e/2+O_r(n^{\beta(1+1/k)})$. Removing all its edges and
+repeating for the other two types proves the result.
+\end{proof}
+
+Group the surviving triples in dyadic boxes, taking each factor
+in $(X/2,X]$, $(Y/2,Y]$ or $(Z/2,Z]$ in its own coordinate, with
+upper endpoints powers of two. Then $XYZ\le8n$, every upper
+endpoint is at most $2n^\beta$, and any two multiply to more than
+$n^\alpha$. We can permute the roles of the three coordinates in
+each box. In all the following hypotheses the constants are fixed
+independently of $n$ and of the boxes.
+
+\begin{theorem}[The predictable part of the residual]\label{thm:integer}
+In each nonempty box make one of the following choices, with
+$\theta,\delta\ge0$ fixed for each type of rule.
+\begin{enumerate}[label=(\alph*)]
+\item Use the lists of \cref{thm:lists} with
+\[
+ L\le n^\theta,\qquad
+ M=\frac{n^{(k+1-k\theta)/(2k+1)}}{Y},\qquad
+                 \theta<\frac1{4k(k+1)}.
+\]
+If $r>4$, require also
+$\max(X,Z)/\min(X,Z)\le n^\delta$ with $\delta+\theta<1/r$.
+\item Use the lists of \cref{thm:diff} with $L\le n^\theta$ and
+$M\ge\min(X,Z)n^{-\delta}$, where $\delta+k\theta<1/(2r)$.
+\end{enumerate}
+Then the total number of successful triples is
+$O(n^{\alpha-\varepsilon})$ for some $\varepsilon>0$ depending
+only on the fixed parameters. If $B$ triples are unsuccessful,
+\[
+                   |A|\le\pi(n)+O(n^\alpha)+B .
+\]
+In particular \eqref{eq:goal} follows for families admitting such
+rules with $B=O(n^\alpha)$, with constants also depending on the
+rule parameters.
+\end{theorem}
+
+
+\begin{proof}
+In (a) put $\gamma=(k+1)/(2k+1)$ and
+$\lambda=(k+1-k\theta)/(2k+1)$. We have
+\[
+ \alpha-\gamma=\frac1{4k(2k+1)},\qquad
+ \beta<\lambda\le\gamma<\alpha.
+\]
+Thus $1\le M\le\min(X,Z)$ for large $n$. Since
+$XZ/M=XYZ/n^\lambda\le8n^{1-\lambda}$, the first and last
+terms of \eqref{eq:list} are $O(n^{(1+\theta)\gamma})$. Indeed
+\[
+          \lambda+\theta
+        =\frac{1+\theta}{2}+\frac{1-\lambda}{2k}
+        =(1+\theta)\gamma<\alpha.
+\]
+For $r=4$ the middle term is $O(n^{3\beta/2+\theta/2})$
+and $3\beta/2+\theta/2<9/16+1/48<5/8$. For other even $r$,
+write $X\sqrt Y=\sqrt{XYZ}\sqrt{X/Z}$ and similarly for
+$Z\sqrt Y$. The bound becomes $O(n^{1/2+(\delta+\theta)/2})$,
+again with exponent below $\alpha$.
+
+In (b) we have $XZ/M\le2n^{\beta+\delta}$. The exponents from
+\eqref{eq:diff} are at most $\beta+\theta$ and
+\[
+ \frac12+\frac{\theta}{2}+\frac{\beta+\delta}{r}
+             =\alpha-\frac{1/(2r)-\delta-k\theta}{r}.
+\]
+Both are strictly below $\alpha$. The fixed power savings absorb
+the $O((1+\log n)^3)$ boxes. Now apply \cref{lem:reduce}.
+\end{proof}
+
+\qhead{Scope}
+For example, order four in (a) permits $L\le n^\theta$ for any
+fixed $\theta<1/24$, with no condition on ratios of side lengths.
+The theorem is uniform over rules, but it gives no upper bound on
+$B$ for a general set. A putative counterexample exceeding the
+main term by $\omega(n^\alpha)$ along a sequence would have a
+linear residual of size $\omega(n^\alpha)$. Every allowed prediction
+would fail on a proportion tending to one of that residual.
+
+For odd $r\ge5$, the finite estimates \eqref{eq:list} and
+\eqref{eq:diff} still apply with $k=(r-1)/2$. In the two-factor
+step of the proof above, however, the odd path bound gives a term
+$n^\alpha$ in each dyadic interval. The resulting estimate for
+that step loses a logarithm. Also, $(k+1)/(2k+1)=\alpha$ for odd
+$r$, so (a) has no power saving even for $L=1$.
