@@ -1,4 +1,14 @@
-# Partitions of factor classes and distinct products
+# Distinct products and Erdős problem 425
+
+## Part (i) · A labelled graph reduction for distinct pair products
+
+**Juan Camilo Osorio Oviedo · 28 December 2026**
+
+[Paper](core/core425.pdf) · [Proof and certificate](core/) · [Integer checker](core/certify.py)
+
+For two-element subsets with distinct products, the excess over the prime count agrees up to a lower-order error with the maximum edge count of an integer-labelled graph without a balanced four-cycle. The normalized limit superior is strictly below **8.78**. Existence of the limit remains open.
+
+## Part (ii) · Partitions of factor classes and distinct products
 
 **Juan Camilo Osorio Oviedo · 27 December 2026**
 

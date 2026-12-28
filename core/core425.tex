@@ -1,0 +1,500 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=23mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{sourcesanspro}
+\usepackage{microtype,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{09645D}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={A labelled graph reduction for distinct pair products},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Distinct pair products}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\Cen}{C(n)}
+\newcommand{\Iff}{\mathcal I}
+\newcommand{\Jff}{\mathcal J}
+\newcommand{\er}{\mathcal E}
+\newcommand{\inc}{\mathcal A}
+\newcommand{\para}[1]{\par\smallskip\noindent\textbf{#1.}\ }
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\begin{document}
+\begin{center}
+  {\small\sffamily\bfseries\color{sea}MULTIPLICATIVE SIDON SETS \quad / \quad ERD\H OS PROBLEM 425(i)}\par
+  \vspace{9pt}
+  {\LARGE\bfseries\color{ink}A labelled graph reduction\\[3pt]
+  for distinct pair products\par}
+  \vspace{8pt}
+  \textsc{Juan Camilo Osorio Oviedo}\qquad 28 December 2026
+\end{center}
+\begin{abstract}
+Let $F(n)$ be the maximum size of a subset of $[1,n]$ whose two-element
+subsets have distinct products. We reduce the entire excess $F(n)-\pi(n)$,
+up to a relative error tending to zero, to an extremal problem with
+integer indices and integer edge labels. Its only forbidden configurations
+are four-cycles with equal products of opposite labels. This separates the
+existence of a leading constant from the distribution of primes.
+Counting common neighbours with matching labels gives a variational
+upper bound. In units of $n^{3/4}/(\log n)^{3/2}$ the limit superior of the
+excess is less than $8.78$. The last estimate uses an integer certificate.
+The existence of the limit remains open.
+\end{abstract}
+
+\section{The question and the graph}
+
+For $A\subseteq\{1,\ldots,n\}$ require that $ab=cd$ with $a<b$ and
+$c<d$ in $A$ imply $(a,b)=(c,d)$. Write $F(n)$ for the maximum of
+$|A|$. Part (i) of Erd\H os problem 425~\cite{problem,formal} asks
+whether $F(n)=\pi(n)+(c+o(1))S$ for some $c>0$, where we set
+\[
+  x=\sqrt n,\quad L=\log n,\quad S=\frac{x^{3/2}}{L^{3/2}},
+  \quad R=\floor{\frac{2x}{L}},\quad
+  \er=S\,\frac{(\log L)^3}{L^{3/4}} .
+\]
+All logarithms are natural. We work for sufficiently large $n$.
+
+Give each edge $uv$ of a simple undirected graph one positive integer
+label $m_{uv}$. Call a four-cycle $uvwt$ \emph{balanced} if
+\[
+                 m_{uv}m_{wt}=m_{vw}m_{tu}.
+\]
+All four vertices must be distinct. For an integer $r\ge 2$ define
+$B(r)$ as the maximum number of edges in such a graph without a
+balanced four-cycle, with integer vertices and the restrictions
+\begin{equation}\label{host}
+     i,j\ge\ceil{r^{3/4}},\qquad m_{ij}ij\le r^2
+                       \quad\text{on every edge }ij .
+\end{equation}
+Isolated vertices may be discarded. In particular the graph problem is
+finite. It involves no primes. An unbalanced four-cycle is allowed.
+
+\begin{theorem}\label{main}
+With the preceding conventions,
+\begin{equation}\label{red}
+                   F(n)=\pi(n)+B(R)+O(\er).
+\end{equation}
+The limit in problem 425(i) exists if and only if $B(r)/r^{3/2}$ converges
+as $r$ ranges over the integers. If the latter limit is $\beta$, then
+$c=2^{3/2}\beta$.
+\end{theorem}
+
+\begin{theorem}\label{upper}
+The normalized excess satisfies
+\[
+            \limsup_{n\to\infty}\frac{F(n)-\pi(n)}{S}
+                   < \frac{439}{50}=8.78.
+\]
+\end{theorem}
+
+\para{Background}
+Erd\H os~\cite{erdos} established the order of the excess and described
+the role of four-cycles in factor graphs.
+Liu and Pach~\cite[\S3.2]{LP} use a partition by large primes and
+intermediate divisors in their enumeration of multiplicative Sidon sets.
+We use related cuts for cardinality. The distinction between bounding an
+arbitrary set by a graph and constructing a set from such a graph matters
+here~\cite{report}. For example, the four factorizations
+$2\cdot6$, $5\cdot7$, $3\cdot5$, $4\cdot7$ contain no four-cycle
+on the indicated factors, yet $12\cdot35=15\cdot28$.
+We isolate a range in which unique factorization gives a converse, with
+the small remaining factor retained as an edge label. The proof applies
+to the convention on distinct elements stated above, with no restriction
+on squares of individual elements.
+
+\section{Separating two large primes}
+
+Write $z=x/L^8$ and $b_0=n^{1/4}L^6$. We call the primes in
+$\Pp=[z,xL^8]\cap\{\text{primes}\}$ central. Let $\Cen$ be the maximum edge
+count of a simple graph on $\Pp$ with positive integer labels satisfying
+$m_{pq}pq\le n$ and with no balanced four-cycle.
+
+We will use the following elementary counting bound. Whenever we
+represent distinct members of $A$ by one ordered factorization each,
+place the first and second factors in separate vertex classes and use
+the factorizations as edges. A four-cycle in this bipartite graph would
+give a forbidden equality involving four distinct members of $A$.
+In any four-cycle-free bipartite graph with side sizes $U,V$, the
+degrees $d_v$ on the $V$ side satisfy $\sum_v d_v(d_v-1)\le U(U-1)$.
+Applying Cauchy--Schwarz to $(d_v-1)_+$ gives
+\begin{equation}\label{bip}
+      e\le V+U\sqrt V,\qquad e\le U+V+(UV)^{3/4}.
+\end{equation}
+For the second inequality choose the better orientation and use
+$\min(U\sqrt V,V\sqrt U)\le (UV)^{3/4}$.
+
+\begin{lemma}\label[lemma]{two}
+Every admissible set $A$ has at most $\pi(n)+O(\er)$ members
+with fewer than two central prime factors, counted with multiplicity.
+\end{lemma}
+\begin{proof}
+We first charge the members with a prime $p>xL^8$. Group $p$ into
+disjoint intervals $(T,2T]$ starting at $T=xL^8$ and doubling.
+Take the primes in the interval up to $n$ on the $V$ side and the
+remaining factors on the $U$ side, so $U\le n/T$. The $V$ terms in
+\eqref{bip} sum to at most $\pi(n)$. The other terms sum to
+$O(n/\sqrt{xL^8})=O(x^{3/2}/L^4)$.
+
+Next charge the remaining members with a divisor in $[b_0,z)$.
+Choose one such divisor and group the divisors into dyadic ranges
+$[T,2T)$ starting at $b_0$. In each range $U\le 2T$, $V\le n/T$.
+Summing \eqref{bip} gives $O(n/b_0+\sqrt{nz})=O(\er)$.
+
+All prime factors still present are either central or below $b_0$.
+Put $w=z/b_0=n^{1/4}/L^{14}$. If a divisor $d\ge b_0$ of a remaining
+member is built from primes below $b_0$, its two largest prime factors
+are in $[w,b_0)$ and their product is at least $z$. In fact, multiply
+its factors in decreasing order until reaching $b_0$. This partial
+product jumps to at least $z$, yet is less than $b_0^2$. The last
+factor is at least $w$, and $w^3>b_0^2$. Hence the crossing occurs
+at the second factor.
+
+Members below $b_0$ cost $O(b_0)$ in total. For each other member with
+one central factor take that prime as its first factor $u$. With no central
+factor take the product of its two largest prime factors as $u$.
+In both cases
+\[
+                z\le u\le xL^{12},\qquad v=a/u\le xL^8,
+\]
+where $a$ is the member and $v$ has no central prime factor.
+When $v<b_0$, the first inequality in \eqref{bip} with $v$ on the
+$U$ side bounds the count by $O(xL^{12}+b_0\sqrt{xL^{12}})=o(\er)$.
+
+Otherwise $v=q_1q_2 h$ with $q_1,q_2\in[w,b_0)$ prime,
+$q_1q_2\ge z$ and $h\le xL^8/z=L^{16}$. For $T\le u<2T$ the
+numbers of possible first and second factors satisfy
+\begin{equation}\label{parts}
+          U\ll T/L,\qquad
+          V\ll \frac{n}{T}\frac{(\log L)^2}{L^2}.
+\end{equation}
+Indeed, $\pi(y)\ll y/L$ for $y\ge w$, so splitting $[w,b_0)$ into
+$O(\log L)$ dyadic ranges gives
+$\sum_{w\le p<b_0}1/p\ll(\log L)/L$ over primes.
+For $u$ a product of two such primes, sum the bound for the second
+prime at $2T/p$ over the first, omitting cutoffs below $w$.
+This also fits the first estimate, which includes the prime case.
+For $v$, count $q_2$ up to $n/(Tq_1h)$ in the same manner and use
+$\sum_{h\le L^{16}}1/h=O(\log L)$.
+
+There are $O(\log L)$ ranges for $u$. The linear terms of \eqref{bip}
+cost $O(xL^{12}\log L)$ in all. By \eqref{parts} the sum of the other
+terms is $O(n^{3/4}(\log L)^{5/2}/L^{9/4})=O(\er)$.
+\end{proof}
+
+\begin{proposition}\label[proposition]{arith}
+We have $F(n)=\pi(n)+\Cen+O(\er)$.
+\end{proposition}
+\begin{proof}
+Since $z^3>n$, the members left by \cref{two} have the form $mpq$ with
+$p,q\in\Pp$ and $m\le L^{16}<z$. Equal primes cost $O(xL^{24})$.
+For distinct primes, treat $pq$ as an unordered pair. Two different
+pairs cannot both carry the same two different labels $m,m'$.
+Otherwise $(mpq)(m'p'q')=(m'pq)(mp'q')$ violates admissibility.
+Consequently simplifying all parallel edges costs at most
+$\binom{\lfloor L^{16}\rfloor}{2}$ deletions, since $d-1\le\binom d2$
+for every multiplicity $d\ge1$. A balanced four-cycle gives a forbidden
+equality, proving the upper bound.
+
+Conversely, turn the edges of any graph for $\Cen$ into the numbers
+$mpq$. Each number determines its endpoints by unique factorization.
+An equality of two pair products matches the multisets of central
+prime factors. A common edge cancels. If two edges on one side
+share a vertex, their degree sequence determines them uniquely in a
+simple graph. Otherwise two different matchings on the same four
+vertices form a four-cycle, which the equality would balance. Thus all
+pair products are distinct. We may adjoin all primes in $(xL^8,n]$,
+since none divides any edge number. This loses just $\pi(xL^8)=o(\er)$
+from the baseline $\pi(n)$.
+\end{proof}
+
+\section{Removing the primes}
+
+\begin{lemma}\label[lemma]{tail}
+We have $B(r)=O(r^{3/2})$. In any graph for $B(r)$ the edges
+with smaller endpoint below $\eta r$, for $0<\eta\le1$, number
+\[
+    O\left(r^{3/2}\sqrt{\eta(1+|\log\eta|)}+r^{5/4}\log r\right)
+\]
+with an absolute implied constant.
+\end{lemma}
+\begin{proof}
+Restrict the smaller endpoint $u$ to $[tr,2tr)$ for
+$t=2^{-1},2^{-2},\ldots$. Every edge has smaller endpoint strictly
+below $r$ and only $t>r^{-1/4}/2$ contribute.
+Form a bipartite graph from these $u$ to pairs $(v,m)$ of a larger
+endpoint and a label. A four-cycle with both copies of the same $v$
+would require two different labels on a single edge. With two distinct
+$v$ it would give a balanced four-cycle, since the labels agree at
+each right vertex. Thus \eqref{bip} applies. As $m\le t^{-2}$ and
+$v\le r/(tm)$ we have
+\[
+        U\ll tr,\qquad V\ll (r/t)(1+|\log t|).
+\]
+The sum of $V$ is $O(r^{5/4}\log r)$. Summing $U\sqrt V$ over
+$t<\eta$ gives the other term by the convergence of
+$\sum_{j\ge0}2^{-j/2}\sqrt{1+j}$. Set $\eta=1$ for the first assertion.
+\end{proof}
+
+\begin{proof}[Proof of \cref{main}]
+Let $p_i$ denote the $i$-th prime. The prime number theorem in the form
+$\pi(y)=y/\log y+O(y/\log^2 y)$, for example~\cite[\S6.2]{Dusart},
+gives
+\begin{equation}\label{prime}
+      p_i=\frac{Li}{2}\left(1+O\left(\frac{\log L}{L}\right)\right)
+      \qquad (R/L^{10}\le i\le R L^{10}).
+\end{equation}
+Indeed $p_i=i(\log i+O(\log\log i))$ by inversion and
+$\log i=L/2+O(\log L)$ in this range. All central prime indices are
+between $R/L^9$ and $R L^9$ for large $n$.
+
+We use a contraction with a common random shift. Put
+$\alpha=1-D(\log L)/L$ for a sufficiently large absolute constant
+$D$. Choose $\theta$ uniformly on $[0,1)$, put
+$g(i)=\lfloor\alpha i+\theta\rfloor$, and retain index $i$ just when
+$g(i)>g(i-1)$. Each index survives with probability $\alpha$, because
+each increment is zero or one and has expectation $\alpha$.
+The map $g$ is injective on retained indices. By the union bound some
+shift preserves both endpoints of at least a fraction $2\alpha-1$ of
+the edges of any given graph.
+
+Apply this to the indices of a graph for $\Cen$. By \eqref{prime},
+$g(i)\le \alpha i+1\le R p_i/x$, choosing $D$ larger than the
+uniform error constants, since $R=2x/L+O(1)$. Also
+$g(i)\ge R^{3/4}$ throughout this range for large $n$.
+Relabel the retained vertices by $g(i)$, leaving edge labels unchanged.
+The edge constraint \eqref{host} follows, so $(2\alpha-1)\Cen\le B(R)$.
+
+Conversely, discard the edges of an extremizer for $B(R)$ whose
+smaller endpoint is below $R/L^4$. By \cref{tail} this costs
+$O(R^{3/2}\sqrt{\log L}/L^2+R^{5/4}\log R)$. Remaining endpoints are
+between $R/L^4$ and $R L^4$. Contract as before and map each retained
+vertex $i$ to $p_{g(i)}$. Equation~\eqref{prime} gives
+$p_{g(i)}\le xi/R$ and $p_{g(i)}\in\Pp$ for large $n$.
+This gives a graph for $\Cen$. The two comparisons and \cref{tail}
+now give
+\[
+        \Cen=B(R)+O\left(R^{3/2}\frac{\log L}{L}
+                                  +R^{5/4}\log R\right).
+\]
+Together with \cref{arith} this proves \eqref{red}.
+
+Finally $R^{3/2}/S\to2^{3/2}$, and the eventually increasing, unbounded
+function $2\sqrt n/\log n$ has consecutive differences tending to zero.
+Its integer part therefore takes every sufficiently large integer
+value. The normalized graph maximum stays bounded away from zero.
+For instance take a power of two $q$ with $\sqrt r/4<q\le\sqrt r/2$,
+and place the points and nonvertical lines of the affine plane over
+$\mathbb F_q$ at $2q^2$ distinct indices in $[\ceil{r^{3/4}},r]$.
+The $q^3$ incidences, all labelled one, contain no four-cycle.
+This proves the asserted equivalence, including positivity.
+\end{proof}
+
+\section{A weighted common-neighbour bound}
+
+For a nonnegative function $f$ on $(0,\infty)$ put
+\[
+ \Iff(f)=\int_0^\infty f(u)\,\dd u,\qquad
+ \Jff(f)=\iint_{\substack{0<u<v\\ uv\le1}}
+     \frac{\lfloor 1/(uv)\rfloor}{f(u)+f(v)}\,\dd u\,\dd v .
+\]
+We assume that $f$ is bounded and piecewise continuous with finitely many
+breaks on each compact subinterval of $(0,\infty)$, that it has a positive
+lower bound on $(0,1]$, and that both integrals are finite.
+
+\begin{proposition}\label[proposition]{vari}
+For every such $f$,
+\[
+         \limsup_{r\to\infty}\frac{B(r)}{r^{3/2}}
+                         \le \sqrt{\Iff(f)\Jff(f)}.
+\]
+\end{proposition}
+\begin{proof}
+Fix $0<\eta<1$. In an extremizer keep only vertices with scaled
+indices $u/r\in[\eta,1/\eta]$. Every lost edge has smaller endpoint
+below $\eta r$. At most $\lfloor\eta^{-2}\rfloor$ labels remain.
+
+Partition $[\eta,1/\eta]$ into finitely many intervals $I_i$ of positive
+lengths $\ell_i$, splitting at $1$ and at the breaks of $f$. Count
+edges in both directions, including within a single interval.
+Along a subsequence attaining the limsup of the normalized retained count
+take limits $W_{ijm}$ of the directed counts from $I_i$ to $I_j$
+with label $m$, divided by $r^{3/2}\ell_i\ell_j$.
+These simultaneous limits exist after extraction by \cref{tail}.
+They are symmetric in $i,j$ and vanish unless
+$m\inf I_i\inf I_j\le1$.
+
+For fixed $i$ form the bipartite graph from all vertices of $I_i$
+to all copies $(v,m)$ of a vertex and a label, using the directed edges.
+As in \cref{tail} there is no four-cycle. The absence of loops guarantees
+that a four-cycle with two different underlying right vertices uses
+four different original vertices. Thus
+$\sum_{v,m} d_{v,m}(d_{v,m}-1)\le(r\ell_i+O(1))^2$.
+Apply Cauchy--Schwarz to the degrees separately for each $(I_j,m)$,
+which has $r\ell_j+O(1)$ copies. The linear term is $O(r^{3/2})$.
+Dividing by $r^2\ell_i^2$ and taking limits gives
+\begin{equation}\label{ell}
+                    \sum_{j,m}\ell_j W_{ijm}^2\le1
+                         \qquad\text{for every } i .
+\end{equation}
+
+Choose sample values $f_i$ at interior points of the cells and put the
+point $1$ in the interval on its left. Let $\inc$ consist of triples $(i,j,m)$
+for which $muv\le1$ somewhere on $I_i\times I_j$. On $\inc$ at least
+one of the two sample points is at most one. The square of the limsup
+of the normalized retained edge count is
+\begin{align*}
+ \left(\frac12\sum_{i,j,m}\ell_i\ell_j W_{ijm}\right)^2
+ &\le
+ \left(\frac12\sum_{i,j,m}\ell_i\ell_j(f_i+f_j)W_{ijm}^2\right)
+ \left(\frac12\sum_{\inc}\frac{\ell_i\ell_j}{f_i+f_j}\right)\\
+ &\le \left(\sum_i \ell_i f_i\right)
+            \left(\frac12\sum_{\inc}\frac{\ell_i\ell_j}{f_i+f_j}\right),
+\end{align*}
+using symmetry and \eqref{ell}. The right side no longer depends on
+the extracted limits. As the mesh tends to zero, the factors converge to
+the corresponding restricted integrals. For the second one, reciprocal
+weights are uniformly bounded on allowed cells, the finitely many
+boundary hyperbolas have area zero, and each pair $u,v$ admits
+$\lfloor1/(uv)\rfloor$ labels. Symmetry changes the half integral over
+the square to the integral over $u<v$. This proves the bound for the
+retained edges. By \cref{tail} the discarded contribution after
+normalization vanishes as $\eta\downarrow0$.
+\end{proof}
+
+\para{A bound without computation}
+Taking $f(u)=u^{-2/3}$ for $0<u\le1$ and zero elsewhere gives
+$\Iff=3$. Keeping only $f(u)$ in the denominator for $u<v$ gives
+\[
+    \Jff\le\sum_{m\ge1}\int_0^{m^{-1/2}}
+          u^{2/3}\left(\frac{1}{mu}-u\right)\dd u
+                =\frac98\zeta(4/3).
+\]
+Thus \cref{main,vari} bound the limit superior in \cref{upper} by
+$\sqrt{27\zeta(4/3)}<10$. Indeed convexity bounds the zeta sum
+from $m=2$ on by $\int_{3/2}^\infty t^{-4/3}\,\dd t=3(2/3)^{1/3}$.
+
+\section{Certificate for the numerical bound}
+
+\begin{proof}[Proof of \cref{upper}]
+We give a specific test function for \cref{vari}. The following constants
+and the accompanying list of integers specify it exactly.
+\[
+  b=41/40,\quad h=\log b,\quad H=3,\quad N=935,\quad
+  K=348,\quad T=511405,\quad \delta=b^{-N}.
+\]
+On $D_i=(b^{-i-1},b^{-i}]$, for $-H\le i<N$, put $f_i=w_i/10^5$,
+where the $938$ positive integers $w_i$ are listed in increasing order
+of the index in \texttt{weights.txt}. Set $f=f_i$ on these intervals,
+$f=0$ above $b^H$, and $f(u)=T(\delta/u)^{2/3}$ for $0<u\le\delta$.
+Then
+\[
+   \Iff=3T\delta+\sum_{i=-H}^{N-1} f_i\frac{b^{-i}}{41}.
+\]
+In $\Jff$ the part with $u\le\delta$ is at most
+\[
+       \int_0^\delta \frac{2\log(1/u)}{u f(u)}\,\dd u
+                          =\frac{3(Nh+3/2)}{T},
+\]
+by integrating $1/(uv)$ from $v=u$ to $1/u$.
+
+For integers $j$ set $F_j=0$ for $j\le0$ and otherwise set
+\[
+       F_j=\sum_{1\le m\le b^j}
+           \left(\frac{jh-\log m-1}{m}+b^{-j}\right).
+\]
+This is the integral of $\lfloor1/(uv)\rfloor$ over $u\ge c,v\ge d$
+when $cd=b^{-j}$, by integrating the indicators of $muv\le1$.
+For any integers $i,j$, the integral over $D_i\times D_j$ is therefore
+$A_{i+j}$, where
+\[
+       A_s=F_{s+2}-2F_{s+1}+F_s .
+\]
+In particular $A_{-1}=F_1$, and $A_s=0$ for $s\le-2$.
+For $s\ge K$ use the bound $A_s\le h^2$ obtained from $1/(uv)$.
+For $u>\delta$ the contribution to $\Jff$ is exactly
+\begin{equation}\label{sum}
+ \sum_{i=-H}^{N-1}\left(
+   \frac1{f_i}\sum_{s=-1}^{i-H-1} A_s
+     +\sum_{j=-H}^i
+       \frac{A_{i+j}}{(1+\mathbf1_{i=j})(f_i+f_j)}
+                      \right).
+\end{equation}
+The first sum covers $v>b^H$, for which $j<-H$. The diagonal squares
+in the second sum contribute half their mass.
+
+The integer calculation in \texttt{certify.py} gives, for $Q=10^{22}$,
+\begin{align*}
+ Q\Iff &\le 31041166784561858717173,\\
+ Q\Jff &\le 31041174902494630047075.
+\end{align*}
+Here are the details of the rounding. For $1\le a/d\le2$ write
+$t=(a-d)/(a+d)$. Use
+\[
+  0\le\log(a/d)-2\sum_{\ell=0}^{23}\frac{t^{2\ell+1}}{2\ell+1}
+      \le\frac{2t^{49}}{49(1-t^2)}.
+\]
+Reduce each positive integer $m$ to this range by removing a power of
+two and use the same rule for $\log 2$. Round each term outwards to a
+multiple of $1/Q$. Use the lower endpoint of $jh$ and upper endpoint of
+$\log m$ for a lower bound on $F_j$, and reverse them for an upper bound.
+The floor of $b^j$ is evaluated by integer division. In an upper bound
+for $A_s$ use the lower endpoint for the subtracted term. Round every
+remaining positive contribution up, including the terms in \eqref{sum}.
+All operations require only integers.
+The two displayed upper bounds have product less than
+$439^2Q^2/(8\cdot50^2)$. By \cref{main,vari} this proves the claim.
+\end{proof}
+
+\para{Scope and reproducibility}
+Run \texttt{python certify.py} in the directory containing the weights.
+The search for the weights is separate and does not require an optimality
+claim. Neither the search nor the finite tests in \texttt{check.py} enter
+the reduction. The variational inequality is an upper bound. We have
+not shown that its admissible densities can be attained by graphs or
+that $B(r)/r^{3/2}$ converges.
+
+\para{Contributions and review}
+This note and its programs were developed with OpenAI Codex. Separate
+AI reviewers examined the arguments and numerical bounds. These checks
+do not constitute independent external peer review.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\raggedright
+\bibitem{problem} T.~F. Bloom, \href{https://erdosproblems.ai/problems/425}{Erd\H os problem 425}.
+See also \href{https://erdosproblemaday.com/problem/425}{Erd\H os Problem a Day, statement}.
+\bibitem{formal} Google DeepMind, Formal Conjectures,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/425.lean}{Erd\H os 425, parts (i) and (ii)}.
+\bibitem{erdos} P. Erd\H os,
+\href{https://www.renyi.hu/~p_erdos/1969-14.pdf}{Some applications of graph theory to number theory} (1969), pp.~77--82, equation~(4).
+\bibitem{LP} H. Liu and P.~P. Pach,
+\href{https://arxiv.org/abs/1808.06182}{The number of multiplicative Sidon sets of integers}, arXiv:1808.06182, 2018.
+\bibitem{report} Erd\H os Problem a Day,
+\href{https://erdosproblemaday.com/report/425}{Distinct pairwise products, working report}, 12 August 2026, especially the discussion of the asymptotic question.
+\bibitem{Dusart} P. Dusart,
+\href{https://arxiv.org/abs/1002.0442}{Estimates of some functions over primes without R.H.}, arXiv:1002.0442, 2010.
+\end{thebibliography}
+\end{document}

@@ -1,4 +1,10 @@
-# Research record for Erdős 425(ii)
+# Research record for Erdős 425
+
+## Part (i), 28 December 2026
+
+The [separate research record](core/RESEARCH.md) covers the reduction to integer-labelled graphs and the bound on the normalized limit superior. See the [paper](core/core425.pdf) and [reproduction commands](core/README.md). Convergence is open.
+
+## Part (ii), partitions of factor classes
 
 ## Status on 27 December 2026
 
