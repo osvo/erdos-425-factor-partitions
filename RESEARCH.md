@@ -2,6 +2,8 @@
 
 ## Part (i), 28 December 2026
 
+The [integer multiplier construction](bands/bands425.pdf) gives a lower limit of at least 4.45816279 for the normalized excess. The [research record](bands/RESEARCH.md) describes the search and reviews. The [certificate](bands/certify.py) uses fixed rational input and checks all seven displayed values.
+
 The [separate research record](core/RESEARCH.md) covers the reduction to integer-labelled graphs and the bound on the normalized limit superior. See the [paper](core/core425.pdf) and [reproduction commands](core/README.md). Convergence is open.
 
 ## Part (ii), partitions of factor classes

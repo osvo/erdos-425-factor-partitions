@@ -1,0 +1,468 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=23mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{sourcesanspro}
+\usepackage{microtype,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{09645D}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={Integer multipliers for distinct pair products},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Integer multipliers for distinct pair products}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\para}[1]{\par\smallskip\noindent\textbf{#1.}\ }
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\begin{center}
+  {\small\sffamily\bfseries\color{sea}MULTIPLICATIVE SIDON SETS \quad / \quad ERD\H OS PROBLEM 425(i)}\par
+  \vspace{9pt}
+  {\LARGE\bfseries\color{ink}Integer multipliers for distinct pair products\par}
+  \vspace{8pt}
+  \textsc{Juan Camilo Osorio Oviedo}\qquad 28 December 2026
+\end{center}
+\begin{abstract}
+For $F(n)$ the maximum size of a subset of $\{1,\ldots,n\}$ with distinct
+products of two distinct elements, we prove
+\[
+ \liminf_{n\to\infty}\frac{F(n)-\pi(n)}{n^{3/4}(\log n)^{-3/2}}
+ \ \ge\ 4.45816279 .
+\]
+We use integers $mpp'$ with $p,p'$ prime. The range of multipliers $m$
+allowed at a prime varies with its size. A simultaneous packing in a
+finite field prevents four-cycles whose opposite multipliers have the
+same product. Seven fixed choices of prime ranges give the bound, with a
+rational certificate for the integrals. The existence of the limit
+remains open.
+\end{abstract}
+
+\section{The problem and the construction}
+
+Write $F(n)$ for the largest size of a set $A\subseteq\{1,\ldots,n\}$
+such that $ab=cd$ with $a<b$ and $c<d$ in $A$ implies $(a,b)=(c,d)$.
+Part (i) of Erd\H os problem 425~\cite{erdos,problem,formal} asks whether
+there is a constant $c>0$ such that
+\[
+    F(n)=\pi(n)+(c+o(1))S,\qquad
+    S=\frac{n^{3/4}}{(\log n)^{3/2}} .
+\]
+Here $\pi$ counts primes and logs are natural unless otherwise indicated.
+We address the lower bound in this question.
+
+The starting point is the use of separate ranges of primes in
+Woett's construction~\cite{woett} and the polarity graph construction
+of KitaKen1~\cite{kita}, who gives the coefficient $3.499$.
+In these constructions, the extra integers are products of two primes.
+We allow several choices $mpp'$ for a pair $p,p'$ but ultimately select
+at most one. A four-cycle on the primes is now harmless unless the
+products of its two opposite pairs of multipliers agree.
+This lets the construction use more of the region below each hyperbola
+$mpp'=n$.
+
+\para{Data for a window}
+Fix a finite union $U$ of intervals $(a,b]$ with $0<a<b<\infty$ and a
+positive integer function $k$ constant on each piece of a finite interval
+partition of $U$. We use the word \emph{capacity} for $k(u)$, the largest
+multiplier permitted at position $u$. Write $\mathcal K$ for its range
+and $M=\max\mathcal K$. For every $h\in\mathcal K$ assume a bijection
+\begin{equation}\label{map}
+ L_h:\{1,\ldots,h\}\longrightarrow\Z/h\Z,\qquad
+ L_h(ab)=L_h(a)+L_h(b)\quad (a,b\ge1,\ ab\le h).
+\end{equation}
+Define the weight $W>0$ and the area $A_*$ by
+\begin{equation}\label{measure}
+ W=\int_U k(u)\,\dd u,\qquad
+ A_*=\sum_{m=1}^{M}\iint_{U^2}
+  \one_{\{m\le k(u),\ m\le k(v),\ muv\le1\}}\,\dd u\,\dd v .
+\end{equation}
+The area counts both orders, with multiplicity from the available labels.
+
+\begin{theorem}\label{construction}
+For any fixed finite family of pairwise disjoint windows satisfying
+\eqref{map}, with weights $W_i$ and areas $A_i$ as in \eqref{measure},
+\[
+ \liminf_{n\to\infty}\frac{F(n)-\pi(n)}{S}
+     \ \ge\ \sqrt2\sum_i\frac{A_i}{\sqrt{W_i}} .
+\]
+\end{theorem}
+
+\begin{corollary}\label[corollary]{numeric}
+The limit inferior in \cref{construction} is at least
+$4.45816279>2229/500$.
+\end{corollary}
+
+An important feature is the square root of the \emph{integral} of the
+capacity in the denominator. Charging the maximum $M$ throughout a window
+would make large multipliers on a short subinterval prohibitively expensive.
+
+\section{Simultaneous packing}
+
+Condition~\eqref{map} is the logarithm condition used in lattice
+tilings by Blackburn and McKee~\cite[Theorem 5.3]{BM}. Their argument
+partitions prime-exponent vectors by an additive map. We need one encoding
+for several such tilings at once, compatible with all product equalities
+among the multipliers. The following version uses one digit per distinct
+capacity.
+
+\begin{lemma}\label[lemma]{packing}
+For all sufficiently large primes $q$ there is an injection
+$\phi:\{1,\ldots,M\}\to\F_q$ such that
+\begin{equation}\label{balanced}
+ ab=cd\ \Longrightarrow\quad
+ \phi(a)+\phi(b)=\phi(c)+\phi(d)\qquad(1\le a,b,c,d\le M).
+\end{equation}
+For each $h\in\mathcal K$ there is a set $C_h\subseteq\F_q$ of size
+at least $(1-o(1))q/h$ on which the map
+\begin{equation}\label{inject}
+ C_h\times\{1,\ldots,h\}\longrightarrow\F_q,\qquad
+ (y,m)\longmapsto y-\phi(m)
+\end{equation}
+is injective. It stays injective on replacing $C_h$ by any translate of it.
+\end{lemma}
+
+\begin{proof}
+For each $h$ and prime $p\le h$, let $\ell_h(p)$ be the representative
+of $L_h(p)$ between $0$ and $h-1$. For $1\le m\le M$, set
+\[
+ v_h(m)=\sum_{p\le h,\ p\ {\rm prime}}\nu_p(m)\ell_h(p),
+ \qquad v(m)=(v_h(m))_{h\in\mathcal K}.
+\]
+Here $\nu_p$ is the prime exponent. For $m\le h$, adding the prime factors
+one at a time in \eqref{map} gives $v_h(m)\equiv L_h(m)\pmod h$.
+This includes $m=1$ since $L_h(1)=0$. In particular $v_M$ separates all
+the labels. For any product equality in \eqref{balanced} the vectors have
+equal sums over the integers, even if the common product exceeds $M$.
+
+Put $d=|\mathcal K|$, $B=\floor{q^{1/d}}$, and
+$D=M\floor{\log_2 M}$. Every entry of $v(m)$ lies in $[0,D]$.
+Fix an ordering of the $d$ coordinates. For $B>D$ and $B\ge2$ use the
+base-$B$ encoding
+\[
+ E(x)=\sum_{j=1}^d x_j B^{j-1},\qquad \phi(m)=E(v(m))\pmod q .
+\]
+All encoded digit vectors lie in $[0,B^d-1]\subseteq[0,q-1]$.
+Consequently $\phi$ is injective, and linearity of $E$ gives
+\eqref{balanced}.
+
+Among the vectors $x\in\{D,\ldots,B-1\}^{\mathcal K}$ take a largest
+class with fixed $x_h$ modulo $h$ and let $C_h$ consist of its encodings.
+It contains at least $(B-D)^d/h=(1-o(1))q/h$ elements, since $d,D$
+are fixed. Subtracting $v(m)$ from $x$ entails no borrowing.
+An equality of two differences in \eqref{inject} therefore gives
+$x-v(m)=x'-v(m')$ as digit vectors. In coordinate $h$ modulo $h$
+this implies $L_h(m)=L_h(m')$, so that $m=m'$ and then $x=x'$.
+A common translation cancels from the equality of differences.
+\end{proof}
+
+\section{The labelled graph on primes}
+
+\begin{proof}[Proof of \cref{construction}]
+Set $R=2\sqrt n/\log n$ and first work in one window $U$.
+Its vertices are primes $p_i$ with $u_i=p_i/\sqrt n\in U$.
+Call an ordered triple $(i,j,m)$ eligible if
+\[
+       1\le m\le\min(k(u_i),k(u_j)),\qquad m u_i u_j\le1 .
+\]
+The prime number theorem gives $(b-a+o(1))R$ vertices in each
+fixed interval $(a,b]$ of normalized positions. It follows that the
+number of eligible triples is $(A_*+o(1))R^2$. Indeed the formula holds
+on rectangles by multiplication, and for each $m$ the boundary is contained
+in finitely many line segments and hyperbola arcs. Approximation on both
+sides by finite unions of rectangles gives the claim.
+
+\para{Assigning coordinates}
+Fix $\eps>0$ and use the prime number theorem again to choose a prime
+$q=(1+\eps+o(1))\sqrt{RW}$ for each large $n$.
+Give each vertex two coordinates $(s_i,y_i)\in\F_q^2$.
+A single value of $s$ will be used by vertices of just one capacity $h$,
+with distinct second coordinates chosen in $C_h$.
+Writing $N_h$ for the number of vertices of capacity $h$, the required
+number of first coordinates is at most
+\[
+  \sum_{h\in\mathcal K}\left\lceil\frac{N_h}{|C_h|}\right\rceil
+   \le (1+o(1))\frac{RW}{q}+|\mathcal K|<q
+\]
+for all large $n$. Here $\sum_h hN_h=(W+o(1))R$.
+For each first coordinate $s$ translate all its second coordinates
+by the same independent uniform $T_s\in\F_q$. Use $y_i$ for the
+translated values.
+
+\para{The edge rule}
+For an eligible triple take the undirected edge $ij$ with label $m$ if
+\begin{equation}\label{edge}
+          s_i\ne s_j,\qquad y_i+y_j-\phi(m)=s_i s_j.
+\end{equation}
+The graph is simple by injectivity of $\phi$. Suppose there is a cycle
+$i,j,t,v,i$ on four distinct vertices with
+$m_{ij}m_{tv}=m_{jt}m_{vi}$. By \eqref{balanced}, taking the alternating
+sum of \eqref{edge} around the cycle yields
+\[
+                     (s_i-s_t)(s_j-s_v)=0 .
+\]
+Relabel cyclically if needed to get $s_i=s_t$. Then $i,t$ have the same
+capacity $h$. Subtracting the two edge equations through $j$ gives
+\[
+               y_i-\phi(m_{ij})=y_t-\phi(m_{tj}) .
+\]
+Both labels are at most $h$. By \eqref{inject} on $C_h+T_{s_i}$ this
+forces $y_i=y_t$, contradicting distinctness in that class.
+
+\para{Counting edges}
+At most $Mq^3=o(R^2)$ eligible triples have $s_i=s_j$, since at most
+$q$ vertices use each of the $q$ first coordinates. For any other
+eligible triple, the two independent translations make the equality in
+\eqref{edge} hold with probability $1/q$. Each selected edge accounts
+for exactly two ordered triples. Thus some choice of the translations
+gives at least
+\[
+  \frac{(A_*+o(1))R^2}{2q}=
+       \left(\frac{A_*}{2(1+\eps)\sqrt W}+o(1)\right)R^{3/2}
+\]
+edges. This argument needs no independence between edge events.
+
+\para{Recovering the integers}
+Take the disjoint union of the graphs from all the windows, with no
+edges between them. Use one integer $m_{ij}p_ip_j\le n$ per edge.
+All the vertex primes exceed every multiplier once $n$ is large, so
+each integer identifies its edge. An equality between products of two
+edge integers on each side forces the same multiset of four endpoints.
+An edge common to both sides cancels. If two distinct edges on one
+side share an endpoint, the repeated endpoint fixes both edges.
+The only remaining nontrivial possibility is two different perfect
+matchings on four vertices. They form a four-cycle, and cancelling the
+primes forces equal products of opposite labels, already excluded.
+
+Choose a fixed $C$ larger than every upper endpoint and than $1$.
+Adjoin all primes in $(C\sqrt n,n]$. None divides an edge integer, so
+each such prime in a product equality cancels. The loss from $\pi(n)$
+is $O(\sqrt n)=o(S)$. Now $R^{3/2}=2^{3/2}S$. Sum the edge counts, take
+the limit inferior at fixed $\eps$, and then let $\eps$ decrease to zero.
+\end{proof}
+
+\section{Seven fixed windows}
+
+We specify the full input for \cref{numeric}. All terminating decimals
+denote exact rationals. The last column records lower bounds proved in
+the next section.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$i$ & $B_i$ & $D_i$ & $Z_i$ & $\sqrt2 A_i/\sqrt{W_i}$ at least\\
+\midrule
+0 & 0.06604       & 3.2373    & 4.5318   & 2.89193613\\
+1 & 0.00493       & 34.15     & 48.07    & 1.12270397\\
+2 & 0.0003578     & 448.8     & 631.2    & 0.32345795\\
+3 & 0.00002528    & 6218      & 8714     & 0.08828932\\
+4 & 0.000001643   & 91090     & 125900   & 0.02383352\\
+5 & 0.00000007871 & 1610000   & 2078000  & 0.00636345\\
+6 & 0.0000000001  & 56880000  & 56880000 & 0.00157845\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use $U_0=(B_0,D_0]$ with $k(u)=\min(9,\floor{Z_0/u})$.
+For $1\le i\le6$ use
+\[
+ U_i=(B_i,B_{i-1}]\cup(D_{i-1},D_i].
+\]
+On the upper interval take $k(u)=\min(18,\floor{Z_i/u})$.
+The lower intervals are split at the listed internal endpoints.
+Read the capacities $h$ from left to right, with each right endpoint
+included. The subscript $t$ is a witness for $h+1$.
+\begin{center}
+\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+$i$ & Internal endpoints & Capacities $h_t$\\
+\midrule
+1 & $0.05175,\ 0.0565,\ 0.06127$ &
+ $976_0,\ 886_0,\ 820_0,\ 756_0$\\
+2 & $0.00405,\ 0.00449$ & $164706_0,\ 147772_0,\ 133998_0$\\
+3 & $0.0003103$ & $30351360_7,\ 26238976_3$\\
+4 & none & $5763629056_3$\\
+5 & none & $1485330972672_5$\\
+6 & none & $900502338404352_5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\para{Large capacities}
+For each displayed $h_t$ the integer $h+1$ is prime. For $t=0$ check
+by division up to $\floor{\sqrt{h+1}}$. Otherwise put $H=2^{\nu_2(h)}$.
+Direct integer arithmetic gives
+\[
+               H^2>h+1,\qquad t^{h/2}\equiv-1\pmod{h+1}.
+\]
+Every prime divisor $p$ of $h+1$ is odd. The order of $t$ modulo $p$
+divides $h$ but does not divide $h/2$. Hence $H\mid p-1$ and
+$p>\sqrt{h+1}$. This proves primality. An isomorphism from the cyclic
+group $\F_{h+1}^{\times}$ to $\Z/h\Z$ applied to the residue of $m$ now
+gives \eqref{map}. Only existence of these isomorphisms is used.
+
+\para{Small capacities}
+The strings below give $L_h(1),\ldots,L_h(h)$ in that order, using
+$\texttt{A},\ldots,\texttt{H}$ for $10,\ldots,17$. Each is a permutation
+of the required residues. Checking \eqref{map} for every ordered pair
+with $ab\le h$ takes $474$ comparisons in all.
+\begin{center}
+\small
+\begin{tabular}{@{}rl@{\qquad\qquad}rl@{}}
+\toprule
+$h$ & Values of $L_h$ & $h$ & Values of $L_h$\\
+\midrule
+1 & \texttt{0} & 10 & \texttt{0142659387} \\
+2 & \texttt{01} & 11 & \texttt{0142659387A} \\
+3 & \texttt{012} & 12 & \texttt{014295738AB6} \\
+4 & \texttt{0132} & 13 & \texttt{014295738AB6C} \\
+5 & \texttt{01324} & 14 & \texttt{014295B38A76DC} \\
+6 & \texttt{013254} & 15 & \texttt{014295B38A76ECD} \\
+7 & \texttt{0132546} & 16 & \texttt{015286B3A9E7FCD4} \\
+8 & \texttt{01426573} & 17 & \texttt{015286B3A9E7FCD4G} \\
+9 & \texttt{014265738} & 18 & \texttt{015286E3A9C7GFD4HB} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Verification of the area bounds}
+
+\begin{proof}[Proof of \cref{numeric}]
+For $0<a\le b$, $0<c\le d$, let $J(a,b;c,d;m)$ be the area cut out
+by $muv\le1$ in $(a,b]\times(c,d]$. Write $w=1/m$,
+$\ell=\max(c,w/b)$, $r=\min(d,w/a)$. Integrating first in $u$ gives
+\[
+ J=(b-a)(\min(d,w/b)-c)_+
+    +\begin{cases}w\log(r/\ell)-a(r-\ell)&r>\ell,\\
+                    0&r\le\ell.\end{cases}
+\]
+Here $x_+=\max(x,0)$. For window zero put $a=B_0$ and
+$u_m=\min(D_0,Z_0/m)$. Then
+\[
+       W_0=\sum_{m=1}^9 (u_m-a),\qquad
+       A_0=\sum_{m=1}^9 J(a,u_m;a,u_m;m).
+\]
+Indeed $u_m>a$ for all nine terms, and the points allowing multiplier
+$m$ are exactly $(a,u_m]$.
+
+\para{The other windows}
+For $i>0$ abbreviate $(a,b,c,d)=(B_i,B_{i-1},D_{i-1},D_i)$ and put
+$u_m=\min(d,Z_i/m)$. Write $(l,r,h)$ for a piece $(l,r]$ of $(a,b]$
+with capacity $h$ from the table. Then
+\[
+ W_i=\sum_{(l,r,h)} h(r-l)+\sum_{m=1}^{18}(u_m-c)_+ .
+\]
+The square $(c,d]^2$ contributes zero to $A_i$ because $c>1$.
+All lower capacities are at least $18$, so the two cross rectangles
+together contribute
+\[
+      2\sum_{\substack{1\le m\le18\\u_m>c}}
+          J(a,b;c,u_m;m).
+\]
+On the lower square the number of labels at $(u,v)$ equals
+$\min(k(\max(u,v)),\floor{1/(uv)})$ since $k$ is nonincreasing there.
+Put $K=\max_{a<u\le b} k(u)$ and
+\[
+ I(h;a,b)=\iint_{(a,b]^2}\min(h,1/(uv))\,\dd u\,\dd v .
+\]
+Removing the floor overcounts by less than one per point, and only
+where $Kuv>1$. For a piece $(l,r]$ the relevant points are the
+difference of the squares with upper endpoints $r$ and $l$. Thus the
+lower square contributes at least
+\begin{equation}\label{floorloss}
+   \sum_{(l,r,h)}\big(I(h;a,r)-I(h;a,l)\big)
+        -(b-a)^2+J(a,b;a,b;K).
+\end{equation}
+No iteration up to $K$ is needed.
+
+\para{The integral on a square}
+If $hb^2\le1$, then $I=h(b-a)^2$. If $ha^2\ge1$, then
+$I=\log^2(b/a)$. In the remaining cases one obtains
+\[
+ I=\begin{cases}
+  h(b-a)^2-z+1+\log z+\tfrac12\log^2 z
+       & hab\le1,\quad z=hb^2,\\[2pt]
+  \log^2(b/a)-\tfrac12\log^2(1/z)+\log(1/z)-1+z
+       & hab>1,\quad z=ha^2.
+ \end{cases}
+\]
+To see the first formula, start from the integral of $h$ and subtract
+the excess in the upper corner. With $u=b e^{-s}$ and $v=b e^{-t}$ it
+is $\int_0^{\log z} w(ze^{-w}-1)\,\dd w$, using $w=s+t$.
+For the second, start from $1/(uv)$ and subtract the excess in the lower
+corner. Taking $u=a e^s$, $v=a e^t$ gives
+$\int_0^{\log(1/z)} w(1-ze^w)\,\dd w$.
+The respective conditions on $hab$ ensure that each triangle lies
+inside the transformed square.
+
+\para{Rational enclosures}
+All logarithm arguments are at least one. Remove a power of two to put
+the argument $x$ in $[1,2]$, and treat $\log 2$ by the same rule.
+Writing $t=(x-1)/(x+1)$, the geometric bound on the remaining series gives
+\[
+ 0\ \le\ \log x-2\sum_{j=0}^{23}\frac{t^{2j+1}}{2j+1}
+       \ \le\ \frac{2t^{49}}{49(1-t^2)}.
+\]
+Round the two endpoints outwards to multiples of $10^{-22}$ before
+restoring the power of two. Use exact fractions thereafter. For lower
+bounds subtract upper endpoints, including the subtracted integrals in
+\eqref{floorloss}. Squares of nonnegative logarithms preserve their
+order. Given the resulting area lower bound $a_i>0$, the integer
+\[
+    b_i=\left\lfloor\sqrt{\left\lfloor
+             2\cdot10^{16} a_i^2/W_i\right\rfloor}\right\rfloor
+\]
+satisfies $10^{-8}b_i\le\sqrt2 A_i/\sqrt{W_i}$.
+The last column of the first table lists these $10^{-8}b_i$.
+Their sum is $4.45816279$. Apply \cref{construction}.
+\end{proof}
+
+\para{Reproduction and scope}
+The accompanying \texttt{windows.py} contains the input tables.
+Run \texttt{python certify.py} with normal assertions enabled. This checks
+the permutations, product identities, primality tests and all seven
+bounds by rational and integer arithmetic. The numerical search for the
+parameters is separate. These fixed windows give no claim of optimality,
+and the proof has no uniformity in the sizes of the capacities.
+
+\para{Contributions and review}
+This note and the accompanying programs were developed with OpenAI Codex.
+Separate AI reviewers examined the arguments and the certificate.
+These checks do not constitute external peer review.
+
+\small
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{erdos} P. Erd\H os,
+\href{https://www.renyi.hu/~p_erdos/1969-14.pdf}{Some applications of graph theory to number theory} (1969), pp.~77--82, equation~(4).
+\bibitem{problem} T.~F. Bloom, \href{https://erdosproblems.ai/problems/425}{Erd\H os problem 425}.
+See also \href{https://erdosproblemaday.com/problem/425}{Erd\H os Problem a Day, statement}.
+\bibitem{formal} Google DeepMind, Formal Conjectures,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/425.lean}{Erd\H os 425, parts (i) and (ii)}.
+\bibitem{woett} Woett, \href{https://github.com/Woett/Lean-files/blob/main/ErdosProblem425Lower.lean}{Lower bound for Erd\H os 425}, Lean source.
+\bibitem{kita} KitaKen1, \href{https://github.com/KitaKen1/erdos-425-lower-bound-3499-attempt}{Lower bound $3.499$ for Erd\H os 425}, construction, certificates and Lean source.
+\bibitem{BM} S.~R. Blackburn and J.~F. McKee,
+\href{https://arxiv.org/abs/1006.5812}{Constructing $k$-radius sequences},
+arXiv:1006.5812, Theorem~5.3.
+\end{thebibliography}
+\end{document}

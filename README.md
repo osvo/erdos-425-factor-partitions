@@ -1,5 +1,13 @@
 # Distinct products and Erdős problem 425
 
+## Part (i) · Integer multipliers for distinct pair products
+
+**Juan Camilo Osorio Oviedo · 28 December 2026**
+
+[Paper](bands/bands425.pdf) · [Proof and experiments](bands/) · [Rational certificate](bands/certify.py)
+
+The normalized excess $(F(n)-\pi(n))/(n^{3/4}(\log n)^{-3/2})$ has **limit inferior at least 4.45816279**. The construction assigns an integer multiplier to each selected prime pair. The maximum multiplier depends on the size of each prime. A packing argument rules out cycles that would give repeated products.
+
 ## Part (i) · A labelled graph reduction for distinct pair products
 
 **Juan Camilo Osorio Oviedo · 28 December 2026**
